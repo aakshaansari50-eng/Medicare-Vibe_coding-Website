@@ -1,48 +1,28 @@
 # MediCare – Smart Healthcare Appointment & Patient Management System
 
-MediCare is a complete, database-connected healthcare appointment booking and patient management web application built with **Python, Django, MySQL, Bootstrap 5, HTML5, CSS3, and minimal JavaScript**.
-
-Designed as a clean, beginner-friendly Python Backend Developer portfolio project using **function-based views**, **Django ModelForms**, **Django ORM**, and **built-in Django authentication**.
-
----
+MediCare is a full-featured Django-based healthcare web application designed to simplify doctor appointment booking and patient management. It provides dedicated dashboards for Patients, Doctors, and Admins, along with appointment scheduling, digital prescriptions, automated email notifications, and an optional AI-powered healthcare FAQ assistant.
 
 ## Features
 
-### 1. Public Website
-- Modern healthcare homepage with live database counts, specialties, featured doctors, testimonials, and quick doctor search.
-- About, Doctors directory (search + department filter), Doctor Detail (with weekly schedule), and Contact page (email via `send_mail()`).
+- **User Authentication:** Secure registration, login, logout, and role-based access for Patients, Doctors, and Admins.
+- **Patient Management:** Patient registration, profile management, profile photo upload, and appointment history.
+- **Doctor Management:** Doctor profiles, department management, account approval, and availability scheduling.
+- **Appointment Booking:** Online appointment booking with unique appointment IDs, date validation, and double-booking prevention.
+- **Appointment Management:** Appointment confirmation, cancellation, status tracking, and appointment history.
+- **Digital Prescriptions:** Doctors can create prescriptions with multiple medicines, dosage, frequency, duration, and medical advice.
+- **Doctor Dashboard:** Manage assigned appointments, schedules, availability, and patient prescriptions.
+- **Admin Dashboard:** Manage patients, doctors, departments, appointments, and doctor account approvals.
+- **Reports & Statistics:** Monthly appointment reports, patient registration reports, and doctor-wise appointment reports.
+- **Email Notifications:** Automated email notifications for registration, appointment booking, confirmation, and cancellation.
+- **AI Healthcare Assistant:** Optional AI-powered FAQ assistant with built-in FAQ fallback responses.
 
-### 2. Authentication & Role-Based Access Control
-- Three roles: **Patient**, **Doctor**, and **Admin**.
-- Django password hashing (no plain-text passwords stored).
-- Strict role & ownership checks protecting dashboards, appointments, and prescriptions.
-- Doctor accounts require admin approval before login.
+## Technologies Used
 
-### 3. Patient Module
-- Registration with full validation, duplicate email check, and profile photo upload.
-- Dashboard with real MySQL statistics (total, upcoming, completed, cancelled).
-- Profile management with profile picture updates.
-- Real-time Appointment Booking (past dates blocked, booked slots hidden, unique `MC-YYYYMMDD-XXXXXX` ID generated, double-booking prevented at both view and MySQL constraint levels).
-- Appointment history with status filters, detailed view, and cancellation.
-- Digital Prescriptions viewer with multiple medicines, dosage, frequency, duration, and doctor's advice.
-
-### 4. Doctor Module
-- Dashboard with real statistics, today's schedule, and pending approval cards.
-- Profile management (specialization, qualification, experience, fees, department, about, photo).
-- Assigned appointments management (filter by status/date, search by patient/ID, Accept/Reject/Complete).
-- Weekly availability management (weekday, start/end time, slot duration, pause/enable, edit/delete).
-- Multi-medicine Prescription creator/editor with optional file attachment.
-
-### 5. Admin Module
-- Protected Admin Dashboard (`/admin-panel/dashboard/`) with 8 real MySQL KPI stats.
-- Built-in reports: Monthly Appointments, Monthly Patient Registrations, and Doctor-wise Appointment Report.
-- Full CRUD for **Patients**, **Doctors** (with approval toggle), **Departments**, and **Appointments**.
-
-### 6. Email Notifications & Optional AI FAQ Assistant
-- Development email notifications logged to the console via `send_mail()` on registration, booking, confirmation, and cancellation.
-- Optional server-side **AI Healthcare FAQ Assistant** widget (reads `AI_API_KEY` from `.env`; falls back to built-in FAQ responses when no key is set; never diagnoses or prescribes).
-
----
+- **Backend:** Python, Django
+- **Database:** MySQL
+- **Frontend:** HTML5, CSS3, Bootstrap 5
+- **Additional Tools:** Django ORM, Django ModelForms, Django Authentication, Python `send_mail()`
+- **AI Integration:** Optional AI API integration
 
 ## Project Structure
 
@@ -51,78 +31,111 @@ MediCare/
 ├── manage.py
 ├── requirements.txt
 ├── .env.example
-├── .env
-├── README.md
-├── myproject/
-│   ├── __init__.py          # PyMySQL setup & MariaDB 10.4 / MySQL 8 compatibility
-│   ├── settings.py          # MySQL-only database configuration, media, email, env vars
-│   ├── urls.py
-│   ├── wsgi.py
-│   └── asgi.py
-└── myapp/
-    ├── migrations/
-    ├── models.py            # 8 relational models + slot_lock_key unique constraint
-    ├── views.py             # Function-based views with role & ownership checks
-    ├── urls.py
-    ├── forms.py             # Django ModelForms & validation helpers
-    ├── admin.py
-    ├── templates/
-    │   ├── base.html
-    │   ├── includes/        # Reusable navbar, footer, sidebars, alerts, FAQ widget
-    │   └── *.html           # All public, patient, doctor, and admin pages
-    ├── static/
-    │   ├── css/style.css
-    │   ├── js/script.js
-    │   └── images/
-    └── media/
-        ├── profile/
-        └── prescriptions/
+├── .gitignore
+├── medicare/              # Main project settings and configuration
+├── accounts/              # User authentication and profile management
+├── patients/              # Patient dashboard and appointments
+├── doctors/               # Doctor dashboard and availability
+├── appointments/          # Appointment booking and management
+├── prescriptions/         # Digital prescription management
+├── departments/           # Medical department management
+├── templates/             # HTML templates
+├── static/                # CSS, JavaScript, and images
+└── media/                 # Uploaded profile and prescription files
 ```
 
----
+*Note: Update the folder and app names above according to your actual project structure.*
 
-## Database Setup (MySQL / MariaDB ONLY)
+## Screenshots
 
-1. Start **MySQL** (or **XAMPP MySQL / MariaDB**).
-2. Create the database:
+Add your actual project screenshots inside the `screenshots/` folder.
 
-```sql
-CREATE DATABASE medicare_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
+- **Home Page:** `![Home Page](screenshots/home.png)`
+- **Patient Dashboard:** `![Patient Dashboard](screenshots/patient-dashboard.png)`
+- **Doctor Dashboard:** `![Doctor Dashboard](screenshots/doctor-dashboard.png)`
+- **Admin Dashboard:** `![Admin Dashboard](screenshots/admin-dashboard.png)`
+- **Appointment Booking:** `![Appointment Booking](screenshots/appointment-booking.png)`
 
-3. Copy `.env.example` to `.env` and update your credentials:
+## Installation Guide
 
-```env
-DB_NAME=medicare_db
-DB_USER=root
-DB_PASSWORD=
-DB_HOST=127.0.0.1
-DB_PORT=3306
-```
-
----
-
-## Installation & Running the Project
+### 1. Clone the Repository
 
 ```bash
-cd MediCare
+git clone https://github.com/your-username/medicare-healthcare-management.git
+cd medicare-healthcare-management
+```
 
-# 1. Install dependencies
-python -m pip install -r requirements.txt
+### 2. Create a Virtual Environment
 
-# 2. Create and apply database migrations
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Environment Configuration
+
+- Create a `.env` file in the project root.
+- Copy the required variables from `.env.example`.
+- Configure your Django secret key, MySQL database credentials, email settings, and optional AI API key.
+- Add your actual credentials only to `.env`, never commit this file to GitHub.
+
+### 5. Create the MySQL Database
+
+Create a database in MySQL:
+
+```sql
+CREATE DATABASE medicare_db;
+```
+
+Make sure your database settings in `.env` match your MySQL configuration.
+
+### 6. Run Database Migrations
+
+```bash
 python manage.py makemigrations
 python manage.py migrate
+```
 
-# 3. Create an admin superuser
+### 7. Create a Superuser
+
+```bash
 python manage.py createsuperuser
+```
 
-# 4. Run the development server
+### 8. Run the Development Server
+
+```bash
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/` in your browser.
+Open the application in your browser:
 
----
+`http://127.0.0.1:8000/`
 
+## Known Limitations
+
+- The application is currently designed for local development and requires proper server configuration for production deployment.
+- Email notifications require valid SMTP configuration.
+- The AI healthcare FAQ assistant requires an API key for AI-based responses; built-in FAQ responses are available as a fallback.
+- Uploaded media files require proper storage configuration when deployed.
+
+## Future Roadmap
+
+- Integrate online payment options for healthcare services.
+- Add video consultation functionality.
+- Implement advanced analytics and downloadable reports.
+- Add appointment reminders and notifications.
+- Improve deployment and cloud-based media storage.
+- Extend multilingual support.
 
