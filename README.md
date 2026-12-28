@@ -125,19 +125,4 @@ Open `http://127.0.0.1:8000/` in your browser.
 
 ---
 
-## Production SMTP & Optional AI FAQ Setup
 
-In `.env`, update these variables when deploying:
-
-```env
-EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USE_TLS=True
-EMAIL_HOST_USER=your-email@gmail.com
-EMAIL_HOST_PASSWORD=your-app-password
-
-# Optional (leave blank to use built-in FAQ responses)
-AI_API_KEY=
-AI_API_PROVIDER=gemini   # or openai
-```
