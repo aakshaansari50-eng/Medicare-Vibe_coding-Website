@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Patient Registration – MediCare{% endblock %}
+
+{% block content %}
+<section class="mc-auth-wrapper">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+                <div class="mc-auth-card row g-0">
+                    <div class="col-lg-4 mc-auth-side d-none d-lg-flex">
+                        <div>
+                            <div class="mc-brand text-white mb-4">
+                                <span class="mc-brand-icon bg-white text-primary"><i class="bi bi-hospital"></i></span>
+                                <span>MediCare</span>
+                            </div>
+                            <h3 class="fw-bold mb-3">Create Your Patient Account</h3>
+                            <p class="opacity-90 small">
+                                Join MediCare to book specialist appointments online, receive email updates,
+                                and view your prescriptions anytime.
+                            </p>
+                        </div>
+                        <div class="small opacity-75">
+                            <div class="mb-2"><i class="bi bi-shield-check me-2"></i>Encrypted Password Storage</div>
+                            <div class="mb-2"><i class="bi bi-calendar2-check me-2"></i>Real-Time Slot Availability</div>
+                            <div><i class="bi bi-capsule me-2"></i>Digital Prescription History</div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8 p-4 p-md-5">
+                        <h3 class="fw-bold mb-1">Patient Registration</h3>
+                        <p class="text-muted small mb-4">Fill in your details below to register a free patient account.</p>
+
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger small">{{ form.non_field_errors.0 }}</div>
+                            {% endif %}
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name *</label>
+                                    {{ form.full_name }}
+                                    {% if form.full_name.errors %}<div class="text-danger small mt-1">{{ form.full_name.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address *</label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Mobile Number *</label>
+                                    {{ form.mobile }}
+                                    {% if form.mobile.errors %}<div class="text-danger small mt-1">{{ form.mobile.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Date of Birth *</label>
+                                    {{ form.date_of_birth }}
+                                    {% if form.date_of_birth.errors %}<div class="text-danger small mt-1">{{ form.date_of_birth.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Gender *</label>
+                                    {{ form.gender }}
+                                    {% if form.gender.errors %}<div class="text-danger small mt-1">{{ form.gender.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Address *</label>
+                                    {{ form.address }}
+                                    {% if form.address.errors %}<div class="text-danger small mt-1">{{ form.address.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Password *</label>
+                                    {{ form.password }}
+                                    {% if form.password.errors %}<div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Confirm Password *</label>
+                                    {{ form.confirm_password }}
+                                    {% if form.confirm_password.errors %}<div class="text-danger small mt-1">{{ form.confirm_password.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Profile Picture (Optional, JPG/PNG, max 2MB)</label>
+                                    {{ form.profile_picture }}
+                                    {% if form.profile_picture.errors %}<div class="text-danger small mt-1">{{ form.profile_picture.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <button type="submit" class="btn btn-mc-primary w-100 py-2">
+                                        <i class="bi bi-person-plus me-2"></i>Register Patient Account
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="text-center small text-muted mt-3">
+                            Already have an account?
+                            <a href="{% url 'login' %}" class="fw-bold text-primary">Login Here</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

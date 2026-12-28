@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_doctor.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">Doctor Dashboard</h5>
+            </div>
+            <a href="{% url 'manage_availability' %}" class="btn btn-mc-teal btn-sm">
+                <i class="bi bi-clock-history me-1"></i>Manage Availability
+            </a>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <div class="mc-welcome-banner mc-welcome-banner-doctor mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h4 class="fw-bold mb-1">Welcome, {{ doctor.full_name }}!</h4>
+                    <p class="mb-0 opacity-90 small">{{ doctor.specialization }} &bull; {{ doctor.department.name|default:'General' }}</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'doctor_appointments' %}" class="btn btn-light text-dark fw-semibold btn-sm px-3">View Appointments</a>
+                    <a href="{% url 'doctor_profile' %}" class="btn btn-outline-light btn-sm px-3">Edit Profile</a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-xl-2">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.total }}</div>
+                            <div class="mc-stat-label">Total</div>
+                        </div>
+                        <div class="mc-stat-icon icon-blue" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-calendar2-week"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.today }}</div>
+                            <div class="mc-stat-label">Today</div>
+                        </div>
+                        <div class="mc-stat-icon icon-teal" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-calendar-event"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.pending }}</div>
+                            <div class="mc-stat-label">Pending</div>
+                        </div>
+                        <div class="mc-stat-icon icon-amber" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-hourglass-split"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.confirmed }}</div>
+                            <div class="mc-stat-label">Confirmed</div>
+                        </div>
+                        <div class="mc-stat-icon icon-blue" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-check-circle"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.completed }}</div>
+                            <div class="mc-stat-label">Completed</div>
+                        </div>
+                        <div class="mc-stat-icon icon-green" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-check2-all"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.prescriptions }}</div>
+                            <div class="mc-stat-label">Prescriptions</div>
+                        </div>
+                        <div class="mc-stat-icon icon-purple" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-capsule-pill"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Today's Schedule -->
+                <div class="col-lg-7">
+                    <div class="mc-table-card h-100">
+                        <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold mb-0">Today's Appointments</h6>
+                            <a href="{% url 'doctor_appointments' %}" class="small fw-semibold">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Patient</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for appt in today_appointments %}
+                                        <tr>
+                                            <td class="fw-bold small">{{ appt.appointment_time|time:"h:i A" }}</td>
+                                            <td>
+                                                <div class="fw-semibold">{{ appt.patient }}</div>
+                                                <div class="small text-muted">{{ appt.appointment_number }}</div>
+                                            </td>
+                                            <td><span class="badge-status status-{{ appt.status }}">{{ appt.status }}</span></td>
+                                            <td class="text-end">
+                                                <a href="{% url 'appointment_detail' appt.id %}" class="btn btn-sm btn-outline-primary rounded-3">Open</a>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="4" class="text-center py-4 text-muted">No appointments scheduled for today.</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Requests -->
+                <div class="col-lg-5">
+                    <div class="mc-card h-100">
+                        <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold mb-0">Pending Approval</h6>
+                            <a href="{% url 'doctor_appointments' %}?status=Pending" class="small fw-semibold">Manage</a>
+                        </div>
+                        <div class="p-3">
+                            {% for appt in pending_appointments %}
+                                <div class="p-3 rounded-3 bg-light mb-2">
+                                    <div class="d-flex justify-content-between align-items-start mb-1">
+                                        <span class="fw-bold small">{{ appt.patient }}</span>
+                                        <span class="small text-muted">{{ appt.appointment_date|date:"d M" }}, {{ appt.appointment_time|time:"h:i A" }}</span>
+                                    </div>
+                                    <p class="small text-muted mb-2">{{ appt.reason|truncatewords:12 }}</p>
+                                    <div class="d-flex gap-2">
+                                        <form method="post" action="{% url 'update_appointment_status' appt.id %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="status" value="Confirmed">
+                                            <input type="hidden" name="next" value="{% url 'doctor_dashboard' %}">
+                                            <button type="submit" class="btn btn-sm btn-mc-primary py-1 px-2">Accept</button>
+                                        </form>
+                                        <form method="post" action="{% url 'update_appointment_status' appt.id %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="status" value="Rejected">
+                                            <input type="hidden" name="next" value="{% url 'doctor_dashboard' %}">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger py-1 px-2 rounded-3">Reject</button>
+                                        </form>
+                                        <a href="{% url 'appointment_detail' appt.id %}" class="btn btn-sm btn-outline-secondary py-1 px-2 rounded-3 ms-auto">Details</a>
+                                    </div>
+                                </div>
+                            {% empty %}
+                                <div class="text-center py-4 text-muted small">All caught up! No pending requests.</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

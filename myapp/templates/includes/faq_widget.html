@@ -1,0 +1,28 @@
+<!-- Optional AI Healthcare FAQ Assistant (API key kept strictly server-side) -->
+<button type="button" class="mc-faq-toggle" id="mcFaqToggle" title="Ask MediCare Assistant">
+    <i class="bi bi-chat-dots-fill"></i>
+</button>
+
+<div class="mc-faq-panel" id="mcFaqPanel">
+    <div class="mc-faq-header">
+        <div>
+            <div class="fw-bold"><i class="bi bi-stars me-1"></i>MediCare Assistant</div>
+            <div class="small opacity-75">FAQ &amp; General Wellness Helper</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" id="mcFaqClose" aria-label="Close"></button>
+    </div>
+
+    <div class="mc-faq-messages" id="mcFaqMessages">
+        <div class="mc-chat-bubble mc-chat-bot">
+            Hello! Ask me how to book an appointment, cancel a visit, view prescriptions, or general wellness tips.
+            <div class="small text-muted mt-1">Note: For medical diagnosis or prescriptions, please consult a doctor.</div>
+        </div>
+    </div>
+
+    <form class="p-2 border-top bg-white d-flex gap-2" id="mcFaqForm"
+          data-api-url="{% url 'api_faq_assistant' %}"
+          data-csrf="{{ csrf_token }}">
+        <input type="text" id="mcFaqInput" class="form-control form-control-sm" placeholder="Ask a question..." required>
+        <button type="submit" class="btn btn-mc-primary btn-sm px-3"><i class="bi bi-send-fill"></i></button>
+    </form>
+</div>

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}My Prescriptions – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_patient.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">My Prescriptions</h5>
+            </div>
+            <a href="{% url 'my_appointments' %}" class="btn btn-outline-secondary btn-sm rounded-3">My Appointments</a>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            {% for rx in prescriptions %}
+                <div class="mc-card p-4 mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3 pb-3 border-bottom">
+                        <div>
+                            <div class="small text-primary fw-bold">{{ rx.appointment.appointment_number }}</div>
+                            <h5 class="fw-bold mb-1">{{ rx.doctor.full_name }}</h5>
+                            <div class="small text-muted">{{ rx.doctor.specialization }} &bull; {{ rx.doctor.department.name|default:'General' }}</div>
+                        </div>
+                        <div class="text-md-end">
+                            <span class="badge rounded-pill px-3 py-2" style="background: var(--mc-teal-light); color: var(--mc-teal);">
+                                <i class="bi bi-calendar3 me-1"></i>{{ rx.prescription_date|date:"d M Y" }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="small text-muted fw-semibold">Diagnosis / Notes</div>
+                        <div>{{ rx.diagnosis }}</div>
+                    </div>
+
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-bordered align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Medicine Name</th>
+                                    <th>Dosage</th>
+                                    <th>Frequency</th>
+                                    <th>Duration</th>
+                                    <th>Advice</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for med in rx.medicines.all %}
+                                    <tr>
+                                        <td class="fw-semibold">{{ med.medicine_name }}</td>
+                                        <td>{{ med.dosage }}</td>
+                                        <td>{{ med.frequency }}</td>
+                                        <td>{{ med.duration }}</td>
+                                        <td class="small text-muted">{{ med.notes|default:"-" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {% if rx.instructions %}
+                        <div class="p-3 bg-light rounded-3 small mb-3">
+                            <strong class="text-dark">Doctor's Advice:</strong> {{ rx.instructions }}
+                        </div>
+                    {% endif %}
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'appointment_detail' rx.appointment.id %}" class="btn btn-sm btn-outline-primary rounded-3">View Full Appointment</a>
+                        {% if rx.attachment %}
+                            <a href="{{ rx.attachment.url }}" target="_blank" class="btn btn-sm btn-outline-secondary rounded-3">
+                                <i class="bi bi-download me-1"></i>Attachment
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% empty %}
+                <div class="mc-card p-5 text-center text-muted">
+                    <i class="bi bi-capsule-pill fs-1 d-block mb-2"></i>
+                    <h5 class="fw-bold text-dark">No Prescriptions Yet</h5>
+                    <p class="mb-3">Prescriptions added by your doctor after a consultation will appear here.</p>
+                    <a href="{% url 'book_appointment' %}" class="btn btn-mc-primary">Book an Appointment</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

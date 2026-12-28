@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}My Appointments – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_patient.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">My Appointments</h5>
+            </div>
+            <a href="{% url 'book_appointment' %}" class="btn btn-mc-primary btn-sm">
+                <i class="bi bi-calendar-plus me-1"></i>New Booking
+            </a>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <!-- Status Filter Tabs -->
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                <a href="{% url 'my_appointments' %}" class="btn btn-sm {% if not status_filter %}btn-mc-primary{% else %}btn-light border{% endif %} rounded-pill px-3">All</a>
+                {% for value, label in status_choices %}
+                    <a href="{% url 'my_appointments' %}?status={{ value }}"
+                       class="btn btn-sm {% if status_filter == value %}btn-mc-primary{% else %}btn-light border{% endif %} rounded-pill px-3">
+                        {{ label }}
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="mc-table-card">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Appointment ID</th>
+                                <th>Doctor</th>
+                                <th>Department</th>
+                                <th>Date &amp; Time</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appt in appointments %}
+                                <tr>
+                                    <td class="fw-bold small text-primary">{{ appt.appointment_number }}</td>
+                                    <td class="fw-semibold">{{ appt.doctor.full_name }}</td>
+                                    <td class="small text-muted">{{ appt.department.name|default:'General' }}</td>
+                                    <td class="small">
+                                        <div>{{ appt.appointment_date|date:"d M Y" }}</div>
+                                        <div class="text-muted">{{ appt.appointment_time|time:"h:i A" }}</div>
+                                    </td>
+                                    <td><span class="badge-status status-{{ appt.status }}">{{ appt.status }}</span></td>
+                                    <td class="text-end">
+                                        <div class="d-inline-flex gap-1">
+                                            <a href="{% url 'appointment_detail' appt.id %}" class="btn btn-sm btn-outline-primary rounded-3">Details</a>
+                                            {% if appt.can_cancel %}
+                                                <form method="post" action="{% url 'cancel_appointment' appt.id %}" onsubmit="return confirm('Cancel appointment {{ appt.appointment_number }}?');">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-3">Cancel</button>
+                                                </form>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-5 text-muted">
+                                        <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
+                                        No appointments found. <a href="{% url 'book_appointment' %}" class="fw-semibold">Book your first appointment</a>.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

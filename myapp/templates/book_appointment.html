@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Book Appointment – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_patient.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">Book an Appointment</h5>
+            </div>
+            <a href="{% url 'my_appointments' %}" class="btn btn-outline-secondary btn-sm rounded-3">My Appointments</a>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="mc-card p-4 p-md-5"
+                         id="bookingConfig"
+                         data-doctors-url="{% url 'api_doctors_by_department' %}"
+                         data-slots-url="{% url 'api_available_slots' %}">
+                        <h4 class="fw-bold mb-1">Schedule Your Visit</h4>
+                        <p class="text-muted small mb-4">Choose a department, specialist doctor, preferred date, and an open time slot.</p>
+
+                        <form method="post" id="bookingForm">
+                            {% csrf_token %}
+                            {{ form.appointment_time }}
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Department</label>
+                                    {{ form.department }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Select Doctor *</label>
+                                    {{ form.doctor }}
+                                    {% if form.doctor.errors %}<div class="text-danger small mt-1">{{ form.doctor.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Appointment Date *</label>
+                                    {{ form.appointment_date }}
+                                    {% if form.appointment_date.errors %}<div class="text-danger small mt-1">{{ form.appointment_date.errors.0 }}</div>{% endif %}
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label d-block">Available Time Slots *</label>
+                                    <div id="slotMessage" class="text-muted small mb-2">
+                                        Select a doctor and date to view available time slots.
+                                    </div>
+                                    <div id="slotContainer" class="mc-slot-grid"></div>
+                                    {% if form.appointment_time.errors %}
+                                        <div class="text-danger small mt-2">Please select an available time slot.</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Reason for Appointment *</label>
+                                    {{ form.reason }}
+                                    {% if form.reason.errors %}<div class="text-danger small mt-1">{{ form.reason.errors.0 }}</div>{% endif %}
+                                </div>
+
+                                <div class="col-12 mt-2">
+                                    <button type="submit" class="btn btn-mc-primary px-4 py-2">
+                                        <i class="bi bi-calendar2-check me-2"></i>Confirm Appointment Booking
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="mc-card p-4 mb-3">
+                        <h6 class="fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2"></i>Booking Guidelines</h6>
+                        <ul class="small text-muted d-grid gap-2 ps-3 mb-0">
+                            <li>Appointments cannot be booked for past dates.</li>
+                            <li>Already booked slots are automatically hidden.</li>
+                            <li>You will receive a unique Appointment ID immediately after booking.</li>
+                            <li>Pending and Confirmed appointments can be cancelled from My Appointments.</li>
+                            <li>Please arrive 10 minutes before your scheduled time.</li>
+                        </ul>
+                    </div>
+                    <div class="mc-card p-4" style="background: var(--mc-teal-light); border-color: #99f6e4;">
+                        <h6 class="fw-bold mb-2" style="color: var(--mc-teal-dark);">Need Help Choosing?</h6>
+                        <p class="small text-muted mb-3">Compare doctor profiles, qualifications, consultation fees, and schedules before booking.</p>
+                        <a href="{% url 'doctors' %}" class="btn btn-mc-teal btn-sm w-100">Browse All Doctors</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

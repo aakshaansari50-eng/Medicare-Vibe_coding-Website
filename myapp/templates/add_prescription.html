@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}Add Prescription – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_doctor.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">{% if existing_prescription %}Edit Prescription{% else %}Add Prescription{% endif %}</h5>
+            </div>
+            <a href="{% url 'appointment_detail' appointment.id %}" class="btn btn-outline-secondary btn-sm rounded-3">Back to Appointment</a>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <!-- Summary Strip -->
+            <div class="mc-card p-3 p-md-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <div class="small text-primary fw-bold">{{ appointment.appointment_number }}</div>
+                    <h5 class="fw-bold mb-0">Patient: {{ appointment.patient }}</h5>
+                    <div class="small text-muted">Visit: {{ appointment.appointment_date|date:"d M Y" }} at {{ appointment.appointment_time|time:"h:i A" }}</div>
+                </div>
+                <span class="badge-status status-{{ appointment.status }}">{{ appointment.status }}</span>
+            </div>
+
+            <div class="mc-card p-4">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-8">
+                            <label class="form-label">Diagnosis / Clinical Notes *</label>
+                            {{ form.diagnosis }}
+                            {% if form.diagnosis.errors %}<div class="text-danger small">{{ form.diagnosis.errors.0 }}</div>{% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Prescription Date *</label>
+                            {{ form.prescription_date }}
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Instructions / Follow-up Advice</label>
+                            {{ form.instructions }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Optional Attachment (PDF/Image)</label>
+                            {{ form.attachment }}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-capsule-pill text-primary me-2"></i>Medicines</h6>
+                        <button type="button" id="addMedicineRow" class="btn btn-sm btn-outline-primary rounded-3">
+                            <i class="bi bi-plus-lg me-1"></i>Add Another Medicine
+                        </button>
+                    </div>
+
+                    <div id="medicineRows" class="d-grid gap-3 mb-4">
+                        {% if existing_medicines %}
+                            {% for med in existing_medicines %}
+                                <div class="medicine-row p-3 rounded-3 bg-light border">
+                                    <div class="row g-2 align-items-end">
+                                        <div class="col-md-3">
+                                            <label class="form-label small">Medicine Name *</label>
+                                            <input type="text" name="medicine_name[]" value="{{ med.medicine_name }}" class="form-control form-control-sm" required>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label small">Dosage</label>
+                                            <input type="text" name="dosage[]" value="{{ med.dosage }}" class="form-control form-control-sm" placeholder="500 mg">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label small">Frequency</label>
+                                            <input type="text" name="frequency[]" value="{{ med.frequency }}" class="form-control form-control-sm" placeholder="Twice daily">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label small">Duration</label>
+                                            <input type="text" name="duration[]" value="{{ med.duration }}" class="form-control form-control-sm" placeholder="5 days">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label small">Notes</label>
+                                            <input type="text" name="medicine_notes[]" value="{{ med.notes }}" class="form-control form-control-sm" placeholder="After food">
+                                        </div>
+                                        <div class="col-md-1 text-end">
+                                            <button type="button" class="btn btn-sm btn-outline-danger remove-medicine-row w-100" title="Remove">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="medicine-row p-3 rounded-3 bg-light border">
+                                <div class="row g-2 align-items-end">
+                                    <div class="col-md-3">
+                                        <label class="form-label small">Medicine Name *</label>
+                                        <input type="text" name="medicine_name[]" class="form-control form-control-sm" placeholder="e.g. Paracetamol" required>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label small">Dosage</label>
+                                        <input type="text" name="dosage[]" class="form-control form-control-sm" placeholder="500 mg">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label small">Frequency</label>
+                                        <input type="text" name="frequency[]" class="form-control form-control-sm" placeholder="Twice daily">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label small">Duration</label>
+                                        <input type="text" name="duration[]" class="form-control form-control-sm" placeholder="5 days">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label small">Notes</label>
+                                        <input type="text" name="medicine_notes[]" class="form-control form-control-sm" placeholder="After food">
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <button type="button" class="btn btn-sm btn-outline-danger remove-medicine-row w-100" title="Remove">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-check form-switch mb-4">
+                        <input class="form-check-input" type="checkbox" name="mark_completed" id="markCompleted" checked>
+                        <label class="form-check-label fw-semibold small" for="markCompleted">
+                            Automatically mark appointment as Completed after saving
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-mc-teal px-4">
+                        <i class="bi bi-check2-circle me-2"></i>Save Prescription
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

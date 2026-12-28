@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Manage Appointments – MediCare Admin{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_admin.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">Manage Appointments</h5>
+            </div>
+            <span class="badge bg-primary rounded-pill px-3 py-2">{{ appointments|length }} Records</span>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <!-- Filter Bar -->
+            <div class="mc-card p-3 mb-4">
+                <form method="get" class="row g-2 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label small mb-1">Search Patient / ID</label>
+                        <input type="text" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="Patient name or MC-...">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small mb-1">Filter by Doctor</label>
+                        <select name="doctor" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="">All Doctors</option>
+                            {% for doc in doctors %}
+                                <option value="{{ doc.id }}" {% if selected_doctor == doc.id|stringformat:"s" %}selected{% endif %}>{{ doc.full_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small mb-1">Filter by Status</label>
+                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="">All Statuses</option>
+                            {% for value, label in status_choices %}
+                                <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex gap-1">
+                        <button type="submit" class="btn btn-mc-primary btn-sm flex-grow-1">Apply</button>
+                        <a href="{% url 'manage_appointments' %}" class="btn btn-outline-secondary btn-sm rounded-3">Reset</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="mc-table-card">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date &amp; Time</th>
+                                <th>Status</th>
+                                <th class="text-end">Update / View</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appt in appointments %}
+                                <tr>
+                                    <td class="small fw-bold text-primary">{{ appt.appointment_number }}</td>
+                                    <td class="fw-semibold">{{ appt.patient }}</td>
+                                    <td>
+                                        <div class="small fw-semibold">{{ appt.doctor.full_name }}</div>
+                                        <div class="small text-muted">{{ appt.department.name|default:'General' }}</div>
+                                    </td>
+                                    <td class="small">
+                                        <div>{{ appt.appointment_date|date:"d M Y" }}</div>
+                                        <div class="text-muted">{{ appt.appointment_time|time:"h:i A" }}</div>
+                                    </td>
+                                    <td><span class="badge-status status-{{ appt.status }}">{{ appt.status }}</span></td>
+                                    <td class="text-end">
+                                        <div class="d-inline-flex gap-1 align-items-center">
+                                            <form method="post" action="{% url 'update_appointment_status' appt.id %}" class="d-inline-flex gap-1">
+                                                {% csrf_token %}
+                                                <select name="status" class="form-select form-select-sm" style="width: auto;">
+                                                    {% for value, label in status_choices %}
+                                                        <option value="{{ value }}" {% if appt.status == value %}selected{% endif %}>{{ label }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                <button type="submit" class="btn btn-sm btn-outline-success rounded-3">Save</button>
+                                            </form>
+                                            <a href="{% url 'appointment_detail' appt.id %}" class="btn btn-sm btn-outline-primary rounded-3">View</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="6" class="text-center py-5 text-muted">No appointments found matching your filters.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

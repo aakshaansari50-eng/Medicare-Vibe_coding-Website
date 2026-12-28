@@ -1,0 +1,47 @@
+<div class="mc-sidebar-overlay" id="mcSidebarOverlay"></div>
+<aside class="mc-sidebar" id="mcSidebar">
+    <div class="mc-sidebar-header">
+        <a href="{% url 'home' %}" class="mc-brand text-white">
+            <span class="mc-brand-icon"><i class="bi bi-hospital"></i></span>
+            <span>Medi<span style="color: #5eead4;">Care</span></span>
+        </a>
+    </div>
+
+    <div class="mc-sidebar-user">
+        {% if user.profile.profile_picture %}
+            <img src="{{ user.profile.profile_picture.url }}" alt="Avatar" class="mc-avatar-sm">
+        {% else %}
+            <div class="mc-avatar-sm">{{ user.first_name|default:user.username|slice:":1"|upper }}</div>
+        {% endif %}
+        <div class="overflow-hidden">
+            <div class="fw-bold text-white text-truncate">{{ user.get_full_name|default:user.username }}</div>
+            <div class="small text-info">Patient Portal</div>
+        </div>
+    </div>
+
+    <nav class="mc-sidebar-nav">
+        <a href="{% url 'patient_dashboard' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'patient_dashboard' %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i> Dashboard
+        </a>
+        <a href="{% url 'book_appointment' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'book_appointment' %}active{% endif %}">
+            <i class="bi bi-calendar-plus"></i> Book Appointment
+        </a>
+        <a href="{% url 'my_appointments' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'my_appointments' %}active{% endif %}">
+            <i class="bi bi-calendar-check"></i> My Appointments
+        </a>
+        <a href="{% url 'my_prescriptions' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'my_prescriptions' %}active{% endif %}">
+            <i class="bi bi-capsule-pill"></i> My Prescriptions
+        </a>
+        <a href="{% url 'doctors' %}" class="mc-sidebar-link">
+            <i class="bi bi-search"></i> Find Doctors
+        </a>
+        <a href="{% url 'patient_profile' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'patient_profile' %}active{% endif %}">
+            <i class="bi bi-person-circle"></i> My Profile
+        </a>
+    </nav>
+
+    <div class="mc-sidebar-footer">
+        <a href="{% url 'home' %}" class="mc-sidebar-link"><i class="bi bi-house"></i> Public Home</a>
+        <a href="{% url 'logout' %}" class="mc-sidebar-link text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+</aside>

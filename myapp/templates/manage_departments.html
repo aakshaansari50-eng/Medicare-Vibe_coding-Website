@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Manage Departments – MediCare Admin{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_admin.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">Manage Departments</h5>
+            </div>
+            <span class="badge bg-primary rounded-pill px-3 py-2">{{ departments|length }} Departments</span>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="mc-card p-4">
+                        <h6 class="fw-bold mb-3">{% if edit_department %}Edit Department{% else %}Add New Department{% endif %}</h6>
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="save">
+                            {% if edit_department %}<input type="hidden" name="department_id" value="{{ edit_department.id }}">{% endif %}
+
+                            <div class="mb-3">
+                                <label class="form-label small">Department Name *</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small">Bootstrap Icon Class</label>
+                                {{ form.icon }}
+                                <div class="form-text small">e.g. bi-heart-pulse, bi-lungs, bi-bandaid</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small">Description</label>
+                                {{ form.description }}
+                            </div>
+                            <div class="form-check form-switch mb-4">
+                                {{ form.is_active }}
+                                <label class="form-check-label small fw-semibold" for="{{ form.is_active.id_for_label }}">Active Department</label>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-mc-primary btn-sm flex-grow-1">
+                                    {% if edit_department %}Update Department{% else %}Add Department{% endif %}
+                                </button>
+                                {% if edit_department %}
+                                    <a href="{% url 'manage_departments' %}" class="btn btn-outline-secondary btn-sm rounded-3">Cancel</a>
+                                {% endif %}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="mc-table-card">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Department</th>
+                                        <th>Doctors</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for dept in departments %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <div class="mc-avatar-sm" style="width: 36px; height: 36px;">
+                                                        <i class="bi {{ dept.icon|default:'bi-heart-pulse' }}"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-bold">{{ dept.name }}</div>
+                                                        <div class="small text-muted">{{ dept.description|truncatewords:10 }}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td><span class="badge bg-light text-dark border">{{ dept.doctor_count }}</span></td>
+                                            <td>
+                                                {% if dept.is_active %}
+                                                    <span class="badge-status status-Completed">Active</span>
+                                                {% else %}
+                                                    <span class="badge-status status-Cancelled">Inactive</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-end">
+                                                <div class="d-inline-flex gap-1">
+                                                    <a href="{% url 'manage_departments' %}?edit={{ dept.id }}" class="btn btn-sm btn-outline-primary rounded-3">Edit</a>
+                                                    <form method="post" onsubmit="return confirm('Delete department {{ dept.name }}?');">
+                                                        {% csrf_token %}
+                                                        <input type="hidden" name="action" value="delete">
+                                                        <input type="hidden" name="department_id" value="{{ dept.id }}">
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-3">Delete</button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr><td colspan="4" class="text-center py-5 text-muted">No departments added yet.</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

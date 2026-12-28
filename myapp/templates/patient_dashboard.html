@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% block title %}Patient Dashboard – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_patient.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">Patient Dashboard</h5>
+            </div>
+            <a href="{% url 'book_appointment' %}" class="btn btn-mc-primary btn-sm">
+                <i class="bi bi-calendar-plus me-1"></i>Book Appointment
+            </a>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <!-- Welcome Banner -->
+            <div class="mc-welcome-banner mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h4 class="fw-bold mb-1">Welcome back, {{ user.first_name|default:user.username }}!</h4>
+                    <p class="mb-0 opacity-90 small">Manage your healthcare visits, upcoming appointments, and prescriptions in one place.</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'book_appointment' %}" class="btn btn-light text-primary fw-semibold btn-sm px-3">Book Visit</a>
+                    <a href="{% url 'my_prescriptions' %}" class="btn btn-outline-light btn-sm px-3">My Prescriptions</a>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-xl-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.total }}</div>
+                            <div class="mc-stat-label">Total Appointments</div>
+                        </div>
+                        <div class="mc-stat-icon icon-blue"><i class="bi bi-calendar2-week"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.upcoming }}</div>
+                            <div class="mc-stat-label">Upcoming Visits</div>
+                        </div>
+                        <div class="mc-stat-icon icon-teal"><i class="bi bi-clock-history"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.completed }}</div>
+                            <div class="mc-stat-label">Completed</div>
+                        </div>
+                        <div class="mc-stat-icon icon-green"><i class="bi bi-check2-circle"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.cancelled }}</div>
+                            <div class="mc-stat-label">Cancelled / Rejected</div>
+                        </div>
+                        <div class="mc-stat-icon icon-rose"><i class="bi bi-x-circle"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <a href="{% url 'book_appointment' %}" class="mc-card mc-card-hover p-3 d-flex align-items-center gap-3 text-dark">
+                        <div class="mc-icon-box icon-blue mb-0" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-calendar-plus"></i></div>
+                        <span class="fw-bold small">Book Appointment</span>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="{% url 'my_appointments' %}" class="mc-card mc-card-hover p-3 d-flex align-items-center gap-3 text-dark">
+                        <div class="mc-icon-box icon-teal mb-0" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-calendar-check"></i></div>
+                        <span class="fw-bold small">My Appointments</span>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="{% url 'my_prescriptions' %}" class="mc-card mc-card-hover p-3 d-flex align-items-center gap-3 text-dark">
+                        <div class="mc-icon-box icon-purple mb-0" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-capsule-pill"></i></div>
+                        <span class="fw-bold small">My Prescriptions</span>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="{% url 'patient_profile' %}" class="mc-card mc-card-hover p-3 d-flex align-items-center gap-3 text-dark">
+                        <div class="mc-icon-box icon-amber mb-0" style="width: 44px; height: 44px; font-size: 1.2rem;"><i class="bi bi-person-gear"></i></div>
+                        <span class="fw-bold small">My Profile</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Upcoming Appointments -->
+                <div class="col-lg-8">
+                    <div class="mc-table-card">
+                        <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold mb-0">Upcoming Appointments</h6>
+                            <a href="{% url 'my_appointments' %}" class="small fw-semibold">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Appointment ID</th>
+                                        <th>Doctor</th>
+                                        <th>Date &amp; Time</th>
+                                        <th>Status</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for appt in upcoming_appointments %}
+                                        <tr>
+                                            <td class="fw-semibold small">{{ appt.appointment_number }}</td>
+                                            <td>
+                                                <div class="fw-semibold">{{ appt.doctor.full_name }}</div>
+                                                <div class="small text-muted">{{ appt.department.name|default:'General' }}</div>
+                                            </td>
+                                            <td class="small">
+                                                <div>{{ appt.appointment_date|date:"d M Y" }}</div>
+                                                <div class="text-muted">{{ appt.appointment_time|time:"h:i A" }}</div>
+                                            </td>
+                                            <td><span class="badge-status status-{{ appt.status }}">{{ appt.status }}</span></td>
+                                            <td class="text-end">
+                                                <a href="{% url 'appointment_detail' appt.id %}" class="btn btn-sm btn-outline-primary rounded-3">View</a>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center py-4 text-muted">
+                                                No upcoming appointments. <a href="{% url 'book_appointment' %}" class="fw-semibold">Book one now</a>.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Prescriptions -->
+                <div class="col-lg-4">
+                    <div class="mc-card h-100">
+                        <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold mb-0">Recent Prescriptions</h6>
+                            <a href="{% url 'my_prescriptions' %}" class="small fw-semibold">View All</a>
+                        </div>
+                        <div class="p-3">
+                            {% for rx in recent_prescriptions %}
+                                <div class="p-3 rounded-3 bg-light mb-2">
+                                    <div class="d-flex justify-content-between align-items-start mb-1">
+                                        <span class="fw-bold small">{{ rx.doctor.full_name }}</span>
+                                        <span class="small text-muted">{{ rx.prescription_date|date:"d M Y" }}</span>
+                                    </div>
+                                    <div class="small text-muted mb-2">{{ rx.diagnosis|truncatewords:10 }}</div>
+                                    <a href="{% url 'appointment_detail' rx.appointment.id %}" class="small fw-semibold text-primary">View Details &rarr;</a>
+                                </div>
+                            {% empty %}
+                                <div class="text-center py-4 text-muted small">
+                                    No prescriptions recorded yet.
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

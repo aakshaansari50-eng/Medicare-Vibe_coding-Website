@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}Manage Availability – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_doctor.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">Manage Availability</h5>
+            </div>
+            <a href="{% url 'doctor_dashboard' %}" class="btn btn-outline-secondary btn-sm rounded-3">Back to Dashboard</a>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="mc-card p-4">
+                        <h5 class="fw-bold mb-1">{% if edit_instance %}Edit Availability{% else %}Add Availability Slot{% endif %}</h5>
+                        <p class="text-muted small mb-4">Define your available weekday, working hours, and slot duration.</p>
+
+                        <form method="post">
+                            {% csrf_token %}
+                            {% if edit_instance %}
+                                <input type="hidden" name="slot_id" value="{{ edit_instance.id }}">
+                            {% endif %}
+                            <input type="hidden" name="action" value="save">
+
+                            <div class="mb-3">
+                                <label class="form-label">Weekday</label>
+                                {{ form.weekday }}
+                            </div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label">Start Time</label>
+                                    {{ form.start_time }}
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">End Time</label>
+                                    {{ form.end_time }}
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Slot Duration</label>
+                                {{ form.slot_duration }}
+                            </div>
+                            <div class="form-check form-switch mb-4">
+                                {{ form.is_active }}
+                                <label class="form-check-label fw-semibold small" for="{{ form.is_active.id_for_label }}">Active (Visible to patients)</label>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-mc-teal flex-grow-1">
+                                    {% if edit_instance %}Update Slot{% else %}Add Slot{% endif %}
+                                </button>
+                                {% if edit_instance %}
+                                    <a href="{% url 'manage_availability' %}" class="btn btn-outline-secondary rounded-3">Cancel</a>
+                                {% endif %}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="mc-table-card">
+                        <div class="p-3 px-4 border-bottom">
+                            <h6 class="fw-bold mb-0">Your Weekly Schedule</h6>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Weekday</th>
+                                        <th>Time Window</th>
+                                        <th>Duration</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for slot in availabilities %}
+                                        <tr>
+                                            <td class="fw-bold">{{ slot.get_weekday_display }}</td>
+                                            <td>{{ slot.start_time|time:"h:i A" }} – {{ slot.end_time|time:"h:i A" }}</td>
+                                            <td><span class="badge bg-light text-dark border">{{ slot.slot_duration }} min</span></td>
+                                            <td>
+                                                {% if slot.is_active %}
+                                                    <span class="badge-status status-Completed">Active</span>
+                                                {% else %}
+                                                    <span class="badge-status status-Cancelled">Paused</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-end">
+                                                <div class="d-inline-flex gap-1">
+                                                    <a href="{% url 'manage_availability' %}?edit={{ slot.id }}" class="btn btn-sm btn-outline-primary rounded-3">Edit</a>
+                                                    <form method="post">
+                                                        {% csrf_token %}
+                                                        <input type="hidden" name="action" value="toggle">
+                                                        <input type="hidden" name="slot_id" value="{{ slot.id }}">
+                                                        <button type="submit" class="btn btn-sm btn-outline-warning rounded-3">
+                                                            {% if slot.is_active %}Pause{% else %}Enable{% endif %}
+                                                        </button>
+                                                    </form>
+                                                    <form method="post" onsubmit="return confirm('Remove this availability window?');">
+                                                        {% csrf_token %}
+                                                        <input type="hidden" name="action" value="delete">
+                                                        <input type="hidden" name="slot_id" value="{{ slot.id }}">
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-3">Delete</button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center py-5 text-muted">
+                                                No availability windows added yet. Add your first schedule on the left so patients can book appointments.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

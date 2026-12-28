@@ -1,0 +1,744 @@
+/* ==========================================================================
+   MediCare – Smart Healthcare Appointment & Patient Management System
+   Theme: Professional Blue + Teal + Soft Purple on clean white/light grey
+   ========================================================================== */
+
+:root {
+    --mc-primary: #1d4ed8;
+    --mc-primary-dark: #1e3a8a;
+    --mc-primary-light: #eff6ff;
+    --mc-teal: #0d9488;
+    --mc-teal-dark: #0f766e;
+    --mc-teal-light: #f0fdfa;
+    --mc-purple: #7c3aed;
+    --mc-purple-light: #f5f3ff;
+    --mc-bg: #f4f7fb;
+    --mc-surface: #ffffff;
+    --mc-text: #1e293b;
+    --mc-muted: #64748b;
+    --mc-border: #e2e8f0;
+    --mc-radius: 14px;
+    --mc-radius-sm: 10px;
+    --mc-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    --mc-shadow-lg: 0 12px 32px rgba(29, 78, 216, 0.12);
+    --mc-sidebar-width: 265px;
+}
+
+/* Global Base */
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--mc-bg);
+    color: var(--mc-text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* Buttons */
+.btn-mc-primary {
+    background: linear-gradient(135deg, var(--mc-primary), #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: var(--mc-radius-sm);
+    font-weight: 600;
+    padding: 0.6rem 1.35rem;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+}
+
+.btn-mc-primary:hover {
+    background: linear-gradient(135deg, var(--mc-primary-dark), var(--mc-primary));
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.3);
+}
+
+.btn-mc-teal {
+    background: linear-gradient(135deg, var(--mc-teal), #14b8a6);
+    color: #fff;
+    border: none;
+    border-radius: var(--mc-radius-sm);
+    font-weight: 600;
+    padding: 0.6rem 1.35rem;
+}
+
+.btn-mc-teal:hover {
+    background: linear-gradient(135deg, var(--mc-teal-dark), var(--mc-teal));
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-mc-outline {
+    background: #fff;
+    color: var(--mc-primary);
+    border: 1.5px solid var(--mc-primary);
+    border-radius: var(--mc-radius-sm);
+    font-weight: 600;
+    padding: 0.55rem 1.25rem;
+}
+
+.btn-mc-outline:hover {
+    background: var(--mc-primary-light);
+    color: var(--mc-primary-dark);
+}
+
+/* Brand */
+.mc-brand {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--mc-primary-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.mc-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--mc-primary), var(--mc-teal));
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+}
+
+/* ==========================================================================
+   1. Navigation & Footer (Public Site)
+   ========================================================================== */
+.mc-navbar {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--mc-border);
+    padding: 0.85rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.mc-navbar .nav-link {
+    color: var(--mc-text);
+    font-weight: 600;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 8px;
+}
+
+.mc-navbar .nav-link:hover,
+.mc-navbar .nav-link.active {
+    color: var(--mc-primary);
+    background: var(--mc-primary-light);
+}
+
+.mc-footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 4rem 0 1.5rem;
+}
+
+.mc-footer h6 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.mc-footer a {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+.mc-footer a:hover {
+    color: #5eead4;
+}
+
+.mc-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1.25rem;
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   2. Homepage Sections
+   ========================================================================== */
+.mc-hero {
+    background: linear-gradient(135deg, #0f2964 0%, #1d4ed8 55%, #0d9488 100%);
+    color: #fff;
+    padding: 5.5rem 0 4.75rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.mc-hero::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 70%);
+    pointer-events: none;
+}
+
+.mc-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #e0f2fe;
+    padding: 0.4rem 0.95rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.mc-hero-title {
+    font-size: clamp(2.2rem, 4.5vw, 3.45rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.25rem;
+}
+
+.mc-hero-card {
+    background: rgba(255, 255, 255, 0.97);
+    color: var(--mc-text);
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    position: relative;
+    z-index: 2;
+}
+
+.mc-section {
+    padding: 4.5rem 0;
+}
+
+.mc-section-title {
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
+}
+
+.mc-section-kicker {
+    color: var(--mc-teal);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: inline-block;
+    margin-bottom: 0.4rem;
+}
+
+.mc-card {
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius);
+    box-shadow: var(--mc-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mc-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--mc-shadow-lg);
+}
+
+.mc-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    margin-bottom: 1rem;
+}
+
+.icon-blue { background: var(--mc-primary-light); color: var(--mc-primary); }
+.icon-teal { background: var(--mc-teal-light); color: var(--mc-teal); }
+.icon-purple { background: var(--mc-purple-light); color: var(--mc-purple); }
+.icon-amber { background: #fef3c7; color: #d97706; }
+.icon-rose { background: #ffe4e6; color: #e11d48; }
+.icon-green { background: #dcfce7; color: #16a34a; }
+
+.mc-doctor-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--mc-primary-light);
+    background: linear-gradient(135deg, var(--mc-primary-light), var(--mc-teal-light));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mc-primary);
+    font-weight: 800;
+    font-size: 1.8rem;
+}
+
+.mc-avatar-sm {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--mc-primary-light), var(--mc-teal-light));
+    color: var(--mc-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.mc-step-number {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mc-primary), var(--mc-purple));
+    color: #fff;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.mc-testimonial-card {
+    background: #fff;
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius);
+    padding: 1.75rem;
+    height: 100%;
+    box-shadow: var(--mc-shadow);
+}
+
+.mc-page-header {
+    background: linear-gradient(135deg, #0f2964 0%, #1d4ed8 65%, #0d9488 100%);
+    color: #fff;
+    padding: 3rem 0;
+}
+
+/* ==========================================================================
+   3. Authentication Pages (Login & Signup)
+   ========================================================================== */
+.mc-auth-wrapper {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    padding: 2.5rem 0;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(29, 78, 216, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(13, 148, 136, 0.08), transparent 40%),
+        var(--mc-bg);
+}
+
+.mc-auth-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
+    border: 1px solid var(--mc-border);
+}
+
+.mc-auth-side {
+    background: linear-gradient(160deg, #1e3a8a 0%, #1d4ed8 55%, #0d9488 100%);
+    color: #fff;
+    padding: 2.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* ==========================================================================
+   4. Dashboards (Patient, Doctor, Admin) & Sidebar
+   ========================================================================== */
+.mc-dashboard-shell {
+    display: flex;
+    min-height: 100vh;
+    background: var(--mc-bg);
+}
+
+.mc-sidebar {
+    width: var(--mc-sidebar-width);
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    transition: transform 0.25s ease;
+}
+
+.mc-sidebar-header {
+    padding: 1.35rem 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mc-sidebar-user {
+    padding: 1.15rem 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mc-sidebar-nav {
+    padding: 1rem 0.85rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.mc-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: 10px;
+    color: #cbd5e1;
+    font-weight: 500;
+    font-size: 0.94rem;
+    margin-bottom: 0.25rem;
+}
+
+.mc-sidebar-link i {
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+}
+
+.mc-sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.mc-sidebar-link.active {
+    background: linear-gradient(135deg, var(--mc-primary), var(--mc-teal));
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+}
+
+.mc-sidebar-doctor .mc-sidebar-link.active {
+    background: linear-gradient(135deg, var(--mc-teal-dark), var(--mc-teal));
+}
+
+.mc-sidebar-admin .mc-sidebar-link.active {
+    background: linear-gradient(135deg, var(--mc-purple), var(--mc-primary));
+}
+
+.mc-sidebar-footer {
+    padding: 1rem 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mc-main-content {
+    flex: 1;
+    margin-left: var(--mc-sidebar-width);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.mc-topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--mc-border);
+    padding: 0.95rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.mc-workspace {
+    padding: 1.75rem;
+    flex: 1;
+}
+
+/* KPI Stat Cards */
+.mc-stat-card {
+    background: #fff;
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius);
+    padding: 1.35rem;
+    box-shadow: var(--mc-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 100%;
+}
+
+.mc-stat-value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+}
+
+.mc-stat-label {
+    font-size: 0.85rem;
+    color: var(--mc-muted);
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+
+.mc-stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+}
+
+/* Welcome Banner */
+.mc-welcome-banner {
+    background: linear-gradient(135deg, var(--mc-primary-dark), var(--mc-primary), var(--mc-teal));
+    color: #fff;
+    border-radius: var(--mc-radius);
+    padding: 1.75rem 2rem;
+    box-shadow: var(--mc-shadow-lg);
+}
+
+.mc-welcome-banner-doctor {
+    background: linear-gradient(135deg, #0f766e, #0d9488, #1d4ed8);
+}
+
+.mc-welcome-banner-admin {
+    background: linear-gradient(135deg, #4c1d95, #6d28d9, #1d4ed8);
+}
+
+/* ==========================================================================
+   5. Forms, Tables & Status Badges
+   ========================================================================== */
+.form-control, .form-select {
+    border-radius: 10px;
+    border-color: #cbd5e1;
+    padding: 0.6rem 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--mc-primary);
+    box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.14);
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #334155;
+    margin-bottom: 0.35rem;
+}
+
+.mc-table-card {
+    background: #fff;
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius);
+    box-shadow: var(--mc-shadow);
+    overflow: hidden;
+}
+
+.mc-table-card .table {
+    margin-bottom: 0;
+}
+
+.mc-table-card thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    border-bottom: 1px solid var(--mc-border);
+    padding: 0.9rem 1rem;
+    white-space: nowrap;
+}
+
+.mc-table-card tbody td {
+    padding: 0.9rem 1rem;
+    vertical-align: middle;
+    border-color: #f1f5f9;
+}
+
+/* Status Badges */
+.badge-status {
+    padding: 0.4em 0.8em;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.status-Pending { background: #fef3c7; color: #b45309; }
+.status-Confirmed { background: #dbeafe; color: #1d4ed8; }
+.status-Completed { background: #dcfce7; color: #15803d; }
+.status-Cancelled { background: #f1f5f9; color: #475569; }
+.status-Rejected { background: #ffe4e6; color: #be123c; }
+
+/* Appointment Time Slot Grid */
+.mc-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 0.65rem;
+}
+
+.mc-slot-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: var(--mc-text);
+    border-radius: 10px;
+    padding: 0.55rem 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.mc-slot-btn:hover {
+    border-color: var(--mc-primary);
+    background: var(--mc-primary-light);
+    color: var(--mc-primary);
+}
+
+.mc-slot-btn.selected {
+    background: linear-gradient(135deg, var(--mc-primary), var(--mc-teal));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+}
+
+/* ==========================================================================
+   6. Optional FAQ Assistant Floating Widget
+   ========================================================================== */
+.mc-faq-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--mc-primary), var(--mc-purple));
+    color: #fff;
+    font-size: 1.45rem;
+    box-shadow: 0 8px 24px rgba(29, 78, 216, 0.35);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.mc-faq-toggle:hover {
+    transform: scale(1.06);
+}
+
+.mc-faq-panel {
+    position: fixed;
+    bottom: 94px;
+    right: 24px;
+    width: 350px;
+    max-width: calc(100vw - 32px);
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid var(--mc-border);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+    z-index: 1050;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.mc-faq-panel.open {
+    display: flex;
+}
+
+.mc-faq-header {
+    background: linear-gradient(135deg, var(--mc-primary), var(--mc-purple));
+    color: #fff;
+    padding: 0.9rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mc-faq-messages {
+    padding: 1rem;
+    max-height: 290px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    background: #f8fafc;
+}
+
+.mc-chat-bubble {
+    padding: 0.65rem 0.9rem;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    white-space: pre-line;
+    max-width: 88%;
+}
+
+.mc-chat-bot {
+    background: #fff;
+    border: 1px solid var(--mc-border);
+    align-self: flex-start;
+    color: var(--mc-text);
+}
+
+.mc-chat-user {
+    background: var(--mc-primary);
+    color: #fff;
+    align-self: flex-end;
+}
+
+/* ==========================================================================
+   7. Responsive Rules
+   ========================================================================== */
+.mc-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+    .mc-sidebar {
+        transform: translateX(-100%);
+    }
+    .mc-sidebar.open {
+        transform: translateX(0);
+    }
+    .mc-sidebar-overlay.open {
+        display: block;
+    }
+    .mc-main-content {
+        margin-left: 0;
+    }
+    .mc-workspace {
+        padding: 1.15rem;
+    }
+}

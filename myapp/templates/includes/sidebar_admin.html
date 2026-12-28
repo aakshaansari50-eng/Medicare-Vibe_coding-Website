@@ -1,0 +1,43 @@
+<div class="mc-sidebar-overlay" id="mcSidebarOverlay"></div>
+<aside class="mc-sidebar mc-sidebar-admin" id="mcSidebar">
+    <div class="mc-sidebar-header">
+        <a href="{% url 'home' %}" class="mc-brand text-white">
+            <span class="mc-brand-icon"><i class="bi bi-hospital"></i></span>
+            <span>Medi<span style="color: #c4b5fd;">Care</span></span>
+        </a>
+    </div>
+
+    <div class="mc-sidebar-user">
+        <div class="mc-avatar-sm" style="background: linear-gradient(135deg, #7c3aed, #1d4ed8); color: #fff;">A</div>
+        <div class="overflow-hidden">
+            <div class="fw-bold text-white text-truncate">{{ user.get_full_name|default:user.username }}</div>
+            <div class="small" style="color: #c4b5fd;">Admin Control Panel</div>
+        </div>
+    </div>
+
+    <nav class="mc-sidebar-nav">
+        <a href="{% url 'admin_dashboard' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+            <i class="bi bi-speedometer2"></i> Dashboard &amp; Reports
+        </a>
+        <a href="{% url 'manage_patients' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'manage_patients' %}active{% endif %}">
+            <i class="bi bi-people-fill"></i> Manage Patients
+        </a>
+        <a href="{% url 'manage_doctors' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'manage_doctors' %}active{% endif %}">
+            <i class="bi bi-person-vcard-fill"></i> Manage Doctors
+        </a>
+        <a href="{% url 'manage_departments' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'manage_departments' %}active{% endif %}">
+            <i class="bi bi-building-fill"></i> Departments
+        </a>
+        <a href="{% url 'manage_appointments' %}" class="mc-sidebar-link {% if request.resolver_match.url_name == 'manage_appointments' %}active{% endif %}">
+            <i class="bi bi-calendar2-check-fill"></i> Appointments
+        </a>
+        <a href="/django-admin/" class="mc-sidebar-link" target="_blank">
+            <i class="bi bi-shield-lock"></i> Django Admin
+        </a>
+    </nav>
+
+    <div class="mc-sidebar-footer">
+        <a href="{% url 'home' %}" class="mc-sidebar-link"><i class="bi bi-house"></i> Public Home</a>
+        <a href="{% url 'logout' %}" class="mc-sidebar-link text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+</aside>

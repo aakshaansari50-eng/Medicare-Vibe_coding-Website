@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_admin.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">Admin Dashboard &amp; Reports</h5>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{% url 'manage_doctors' %}" class="btn btn-mc-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Doctor</a>
+            </div>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <div class="mc-welcome-banner mc-welcome-banner-admin mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h4 class="fw-bold mb-1">MediCare Administration Panel</h4>
+                    <p class="mb-0 opacity-90 small">Live MySQL statistics, account approvals, department management, and appointment reports.</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'manage_appointments' %}" class="btn btn-light text-dark fw-semibold btn-sm px-3">All Appointments</a>
+                    <a href="{% url 'manage_departments' %}" class="btn btn-outline-light btn-sm px-3">Departments</a>
+                </div>
+            </div>
+
+            <!-- 8 Real Database KPI Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.total_patients }}</div>
+                            <div class="mc-stat-label">Total Patients</div>
+                        </div>
+                        <div class="mc-stat-icon icon-blue"><i class="bi bi-people-fill"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.total_doctors }}</div>
+                            <div class="mc-stat-label">Total Doctors ({{ stats.pending_doctors }} pending)</div>
+                        </div>
+                        <div class="mc-stat-icon icon-teal"><i class="bi bi-person-vcard-fill"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.total_departments }}</div>
+                            <div class="mc-stat-label">Departments</div>
+                        </div>
+                        <div class="mc-stat-icon icon-purple"><i class="bi bi-building-fill"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.total_appointments }}</div>
+                            <div class="mc-stat-label">Total Appointments</div>
+                        </div>
+                        <div class="mc-stat-icon icon-blue"><i class="bi bi-calendar2-check-fill"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.pending_appointments }}</div>
+                            <div class="mc-stat-label">Pending Appointments</div>
+                        </div>
+                        <div class="mc-stat-icon icon-amber"><i class="bi bi-hourglass-split"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.confirmed_appointments }}</div>
+                            <div class="mc-stat-label">Confirmed Appointments</div>
+                        </div>
+                        <div class="mc-stat-icon icon-teal"><i class="bi bi-check-circle-fill"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.completed_appointments }}</div>
+                            <div class="mc-stat-label">Completed Appointments</div>
+                        </div>
+                        <div class="mc-stat-icon icon-green"><i class="bi bi-patch-check-fill"></i></div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="mc-stat-card">
+                        <div>
+                            <div class="mc-stat-value">{{ stats.cancelled_appointments }}</div>
+                            <div class="mc-stat-label">Cancelled / Rejected</div>
+                        </div>
+                        <div class="mc-stat-icon icon-rose"><i class="bi bi-x-octagon-fill"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Row -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <div class="mc-table-card h-100">
+                        <div class="p-3 px-4 border-bottom">
+                            <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Monthly Appointments</h6>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead><tr><th>Month</th><th class="text-end">Total</th></tr></thead>
+                                <tbody>
+                                    {% for row in monthly_appointments %}
+                                        <tr>
+                                            <td class="fw-semibold">{{ row.month|date:"F Y" }}</td>
+                                            <td class="text-end fw-bold text-primary">{{ row.total }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr><td colspan="2" class="text-center text-muted py-4">No data yet</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="mc-table-card h-100">
+                        <div class="p-3 px-4 border-bottom">
+                            <h6 class="fw-bold mb-0"><i class="bi bi-person-plus-fill text-success me-2"></i>Patient Registrations</h6>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead><tr><th>Month</th><th class="text-end">New Patients</th></tr></thead>
+                                <tbody>
+                                    {% for row in monthly_patients %}
+                                        <tr>
+                                            <td class="fw-semibold">{{ row.month|date:"F Y" }}</td>
+                                            <td class="text-end fw-bold text-success">{{ row.total }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr><td colspan="2" class="text-center text-muted py-4">No data yet</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="mc-table-card h-100">
+                        <div class="p-3 px-4 border-bottom">
+                            <h6 class="fw-bold mb-0"><i class="bi bi-heart-pulse-fill text-danger me-2"></i>Doctor-wise Report</h6>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead><tr><th>Doctor</th><th class="text-end">Total</th><th class="text-end">Done</th></tr></thead>
+                                <tbody>
+                                    {% for doc in doctor_reports %}
+                                        <tr>
+                                            <td>
+                                                <div class="fw-semibold small">{{ doc.full_name }}</div>
+                                                <div class="text-muted" style="font-size: 0.75rem;">{{ doc.department.name|default:'General' }}</div>
+                                            </td>
+                                            <td class="text-end fw-bold">{{ doc.total_appts }}</td>
+                                            <td class="text-end text-success fw-bold">{{ doc.completed_appts }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr><td colspan="3" class="text-center text-muted py-4">No doctors added</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Appointments -->
+            <div class="mc-table-card">
+                <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold mb-0">Recent Appointments</h6>
+                    <a href="{% url 'manage_appointments' %}" class="small fw-semibold">Manage All &rarr;</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date &amp; Time</th>
+                                <th>Status</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appt in recent_appointments %}
+                                <tr>
+                                    <td class="small fw-bold text-primary">{{ appt.appointment_number }}</td>
+                                    <td class="fw-semibold">{{ appt.patient }}</td>
+                                    <td class="small">{{ appt.doctor.full_name }}</td>
+                                    <td class="small">{{ appt.appointment_date|date:"d M Y" }} &bull; {{ appt.appointment_time|time:"h:i A" }}</td>
+                                    <td><span class="badge-status status-{{ appt.status }}">{{ appt.status }}</span></td>
+                                    <td class="text-end">
+                                        <a href="{% url 'appointment_detail' appt.id %}" class="btn btn-sm btn-outline-primary rounded-3">View</a>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr><td colspan="6" class="text-center py-4 text-muted">No appointments booked yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Login – MediCare{% endblock %}
+
+{% block content %}
+<section class="mc-auth-wrapper">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+                <div class="mc-auth-card row g-0">
+                    <div class="col-md-5 mc-auth-side d-none d-md-flex">
+                        <div>
+                            <div class="mc-brand text-white mb-4">
+                                <span class="mc-brand-icon bg-white text-primary"><i class="bi bi-hospital"></i></span>
+                                <span>MediCare</span>
+                            </div>
+                            <h3 class="fw-bold mb-3">Welcome Back!</h3>
+                            <p class="opacity-90 small">
+                                Access your personalized healthcare portal to manage appointments,
+                                check schedules, and view prescriptions securely.
+                            </p>
+                        </div>
+                        <div class="small opacity-75">
+                            <div class="mb-2"><i class="bi bi-check-circle me-2"></i>Patient Appointment Portal</div>
+                            <div class="mb-2"><i class="bi bi-check-circle me-2"></i>Doctor Schedule &amp; Prescriptions</div>
+                            <div><i class="bi bi-check-circle me-2"></i>Admin Management Dashboard</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7 p-4 p-lg-5">
+                        <h3 class="fw-bold mb-1">Sign In</h3>
+                        <p class="text-muted small mb-4">Enter your email address or username to continue.</p>
+
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Email Address or Username</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                    <input type="text" name="username" class="form-control" placeholder="you@example.com" required autofocus>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                                    <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-mc-primary w-100 py-2 mb-3">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Login to MediCare
+                            </button>
+                        </form>
+
+                        <div class="text-center small text-muted mt-3">
+                            New patient?
+                            <a href="{% url 'signup' %}" class="fw-bold text-primary">Create an Account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}About MediCare{% endblock %}
+
+{% block content %}
+<section class="mc-page-header">
+    <div class="container">
+        <h1 class="fw-bold mb-2">About MediCare</h1>
+        <p class="opacity-90 mb-0">Connecting patients, specialist doctors, and healthcare administrators on one secure platform.</p>
+    </div>
+</section>
+
+<section class="mc-section">
+    <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-6">
+                <span class="mc-section-kicker">Our Mission</span>
+                <h2 class="mc-section-title">Modernizing Outpatient Healthcare Management</h2>
+                <p class="text-muted">
+                    MediCare was designed to eliminate scheduling confusion, paper prescription loss, and long waiting times.
+                    Built on Python, Django, and MySQL, it delivers reliable database-backed workflows for appointment booking,
+                    availability management, and digital prescription tracking.
+                </p>
+                <p class="text-muted mb-0">
+                    With role-based dashboards tailored for Patients, Doctors, and Administrators, every user only sees the tools
+                    and private medical records they are authorized to access.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="mc-card p-4 text-center">
+                            <div class="display-6 fw-bold text-primary">{{ total_doctors }}</div>
+                            <div class="small text-muted fw-semibold">Approved Doctors</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mc-card p-4 text-center">
+                            <div class="display-6 fw-bold" style="color: var(--mc-teal);">{{ total_departments }}</div>
+                            <div class="small text-muted fw-semibold">Medical Departments</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mc-card p-4 text-center">
+                            <div class="display-6 fw-bold" style="color: var(--mc-purple);">{{ total_patients }}</div>
+                            <div class="small text-muted fw-semibold">Registered Patients</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mc-card p-4 text-center">
+                            <div class="display-6 fw-bold text-success">{{ total_appointments }}</div>
+                            <div class="small text-muted fw-semibold">Total Appointments</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="mc-card p-4 h-100">
+                    <div class="mc-icon-box icon-blue"><i class="bi bi-eye"></i></div>
+                    <h5 class="fw-bold">Our Vision</h5>
+                    <p class="text-muted small mb-0">Accessible, transparent, and well-organized healthcare scheduling for every patient and clinic.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mc-card p-4 h-100">
+                    <div class="mc-icon-box icon-teal"><i class="bi bi-shield-lock"></i></div>
+                    <h5 class="fw-bold">Data Security</h5>
+                    <p class="text-muted small mb-0">Encrypted Django password hashing, CSRF protection, and strict per-user authorization checks.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mc-card p-4 h-100">
+                    <div class="mc-icon-box icon-purple"><i class="bi bi-heart-pulse"></i></div>
+                    <h5 class="fw-bold">Patient-First Design</h5>
+                    <p class="text-muted small mb-0">Clean dashboards, clear status tracking, instant email updates, and a built-in FAQ assistant.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

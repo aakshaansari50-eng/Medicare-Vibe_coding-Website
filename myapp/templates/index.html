@@ -1,0 +1,365 @@
+{% extends 'base.html' %}
+{% block title %}MediCare – Smart Healthcare Appointment & Patient Management{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="mc-hero">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="mc-hero-badge">
+                    <i class="bi bi-shield-check"></i> Trusted Digital Healthcare Platform
+                </div>
+                <h1 class="mc-hero-title">Smart Healthcare Appointments Made Simple &amp; Secure</h1>
+                <p class="lead opacity-90 mb-4" style="max-width: 580px;">
+                    Find verified specialists, check real-time slot availability, book appointments in seconds,
+                    and access your digital prescriptions anytime with MediCare.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'book_appointment' %}" class="btn btn-light btn-lg fw-bold text-primary px-4 rounded-3 shadow">
+                        <i class="bi bi-calendar-plus me-2"></i>Book Appointment
+                    </a>
+                    <a href="{% url 'doctors' %}" class="btn btn-outline-light btn-lg fw-semibold px-4 rounded-3">
+                        <i class="bi bi-search me-2"></i>Find a Doctor
+                    </a>
+                </div>
+
+                <!-- Live DB Stats -->
+                <div class="row g-3 mt-4 pt-3 border-top border-white border-opacity-25">
+                    <div class="col-6 col-sm-3">
+                        <div class="fs-3 fw-bold">{{ stats.total_doctors }}</div>
+                        <div class="small opacity-75">Specialist Doctors</div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="fs-3 fw-bold">{{ stats.total_departments }}</div>
+                        <div class="small opacity-75">Departments</div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="fs-3 fw-bold">{{ stats.total_patients }}</div>
+                        <div class="small opacity-75">Registered Patients</div>
+                    </div>
+                    <div class="col-6 col-sm-3">
+                        <div class="fs-3 fw-bold">{{ stats.completed_appointments }}</div>
+                        <div class="small opacity-75">Completed Visits</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="mc-hero-card">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h5 class="fw-bold mb-0">Quick Doctor Search</h5>
+                        <span class="badge rounded-pill" style="background: var(--mc-teal-light); color: var(--mc-teal);">
+                            <i class="bi bi-check2-circle me-1"></i>Verified
+                        </span>
+                    </div>
+                    <form action="{% url 'doctors' %}" method="get" class="d-grid gap-3">
+                        <div>
+                            <label class="form-label">Search Doctor or Specialty</label>
+                            <input type="text" name="q" class="form-control" placeholder="e.g. Cardiology, Dr. Sharma...">
+                        </div>
+                        <div>
+                            <label class="form-label">Department</label>
+                            <select name="department" class="form-select">
+                                <option value="">All Departments</option>
+                                {% for dept in departments %}
+                                    <option value="{{ dept.id }}">{{ dept.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-mc-primary w-100 py-2">
+                            <i class="bi bi-search me-2"></i>Search Available Doctors
+                        </button>
+                    </form>
+
+                    <div class="mt-4 pt-3 border-top d-flex align-items-center gap-3">
+                        <div class="mc-icon-box icon-teal mb-0" style="width: 46px; height: 46px; font-size: 1.25rem;">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <div>
+                            <div class="small text-muted fw-semibold">24/7 Support Desk</div>
+                            <div class="fw-bold">+91 98765 43210</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About MediCare Section -->
+<section class="mc-section bg-white">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="p-4 rounded-4 h-100" style="background: var(--mc-primary-light);">
+                            <div class="mc-icon-box icon-blue bg-white shadow-sm"><i class="bi bi-calendar2-check"></i></div>
+                            <h6 class="fw-bold">Zero Double-Booking</h6>
+                            <p class="small text-muted mb-0">Live slot locking prevents overlapping appointments automatically.</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-4 rounded-4 h-100" style="background: var(--mc-teal-light);">
+                            <div class="mc-icon-box icon-teal bg-white shadow-sm"><i class="bi bi-file-earmark-medical"></i></div>
+                            <h6 class="fw-bold">Digital Prescriptions</h6>
+                            <p class="small text-muted mb-0">Doctors record diagnoses and multi-medicine prescriptions securely.</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-4 rounded-4 h-100" style="background: var(--mc-purple-light);">
+                            <div class="mc-icon-box icon-purple bg-white shadow-sm"><i class="bi bi-shield-lock"></i></div>
+                            <h6 class="fw-bold">Role-Based Access</h6>
+                            <p class="small text-muted mb-0">Dedicated protected dashboards for patients, doctors, and admins.</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-4 rounded-4 h-100" style="background: #fef3c7;">
+                            <div class="mc-icon-box icon-amber bg-white shadow-sm"><i class="bi bi-envelope-check"></i></div>
+                            <h6 class="fw-bold">Instant Alerts</h6>
+                            <p class="small text-muted mb-0">Email notifications on registration, booking, confirmation, and cancellation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="mc-section-kicker">About MediCare</span>
+                <h2 class="mc-section-title display-6">Connected Care Built Around Patients &amp; Doctors</h2>
+                <p class="text-muted mb-4">
+                    MediCare streamlines the entire outpatient experience. Patients discover qualified specialists
+                    and pick open slots without waiting on phone lines, while doctors manage weekly availability,
+                    appointments, and digital prescriptions from a clean workspace.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'about' %}" class="btn btn-mc-primary">Learn More About Us</a>
+                    <a href="{% url 'signup' %}" class="btn btn-mc-outline">Create Patient Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Medical Specialties -->
+<section class="mc-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="mc-section-kicker">Our Medical Specialties</span>
+            <h2 class="mc-section-title">Comprehensive Care Across Departments</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                Explore our specialized departments staffed by experienced and admin-verified physicians.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for dept in departments %}
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'doctors' %}?department={{ dept.id }}" class="text-decoration-none text-dark d-block h-100">
+                        <div class="mc-card mc-card-hover p-4 h-100">
+                            <div class="mc-icon-box {% cycle 'icon-blue' 'icon-teal' 'icon-purple' 'icon-rose' 'icon-amber' 'icon-green' %}">
+                                <i class="bi {{ dept.icon|default:'bi-heart-pulse' }}"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">{{ dept.name }}</h5>
+                            <p class="text-muted small mb-3">{{ dept.description|truncatewords:20 }}</p>
+                            <span class="text-primary fw-semibold small">
+                                View Specialists <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center text-muted py-4">
+                    Departments are being configured by the administrator.
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Doctors -->
+<section class="mc-section bg-white">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+            <div>
+                <span class="mc-section-kicker">Featured Doctors</span>
+                <h2 class="mc-section-title mb-0">Meet Our Experienced Specialists</h2>
+            </div>
+            <a href="{% url 'doctors' %}" class="btn btn-mc-outline">View All Doctors <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+
+        <div class="row g-4">
+            {% for doctor in featured_doctors %}
+                <div class="col-md-6 col-lg-3">
+                    <div class="mc-card mc-card-hover p-4 text-center h-100 d-flex flex-column">
+                        <div class="mb-3">
+                            {% if doctor.user.profile.profile_picture %}
+                                <img src="{{ doctor.user.profile.profile_picture.url }}" alt="{{ doctor.full_name }}" class="mc-doctor-avatar">
+                            {% else %}
+                                <div class="mc-doctor-avatar mx-auto">{{ doctor.user.first_name|default:'D'|slice:':1'|upper }}</div>
+                            {% endif %}
+                        </div>
+                        <h6 class="fw-bold mb-1">{{ doctor.full_name }}</h6>
+                        <div class="small text-teal fw-semibold mb-1" style="color: var(--mc-teal);">{{ doctor.specialization }}</div>
+                        <div class="small text-muted mb-3">{{ doctor.department.name|default:'General Medicine' }} &bull; {{ doctor.experience_years }} yrs exp.</div>
+                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center mb-3">
+                            <span class="small text-muted">Fee</span>
+                            <span class="fw-bold text-primary">&#8377;{{ doctor.consultation_fee }}</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'doctor_detail' doctor.id %}" class="btn btn-mc-outline btn-sm">View Profile</a>
+                            <a href="{% url 'book_appointment' %}?doctor={{ doctor.id }}" class="btn btn-mc-primary btn-sm">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center text-muted py-4">
+                    Featured doctors will appear here once approved by the admin.
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="mc-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="mc-section-kicker">Why Choose MediCare</span>
+            <h2 class="mc-section-title">Healthcare Designed for Trust &amp; Convenience</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="mc-card p-4 h-100">
+                    <div class="mc-icon-box icon-blue"><i class="bi bi-patch-check-fill"></i></div>
+                    <h6 class="fw-bold">Verified Doctors</h6>
+                    <p class="small text-muted mb-0">Every physician profile is reviewed and approved by the MediCare administrator.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="mc-card p-4 h-100">
+                    <div class="mc-icon-box icon-teal"><i class="bi bi-clock-history"></i></div>
+                    <h6 class="fw-bold">Real-Time Availability</h6>
+                    <p class="small text-muted mb-0">Booked slots vanish instantly so patients only see genuinely open timings.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="mc-card p-4 h-100">
+                    <div class="mc-icon-box icon-purple"><i class="bi bi-prescription2"></i></div>
+                    <h6 class="fw-bold">Multi-Medicine Records</h6>
+                    <p class="small text-muted mb-0">Complete dosage, frequency, duration, and doctor advice stored securely in MySQL.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="mc-card p-4 h-100">
+                    <div class="mc-icon-box icon-green"><i class="bi bi-lock-fill"></i></div>
+                    <h6 class="fw-bold">Privacy First</h6>
+                    <p class="small text-muted mb-0">Hashed passwords, strict role permissions, and protected private records.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="mc-section bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="mc-section-kicker">How It Works</span>
+            <h2 class="mc-section-title">Book Your Consultation in 4 Easy Steps</h2>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-6 col-lg-3">
+                <div class="p-4">
+                    <div class="mc-step-number mx-auto">1</div>
+                    <h6 class="fw-bold">Create Account</h6>
+                    <p class="small text-muted mb-0">Register as a patient in under a minute with your basic details.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="p-4">
+                    <div class="mc-step-number mx-auto">2</div>
+                    <h6 class="fw-bold">Choose Specialist</h6>
+                    <p class="small text-muted mb-0">Browse doctors by department, experience, qualification, and fee.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="p-4">
+                    <div class="mc-step-number mx-auto">3</div>
+                    <h6 class="fw-bold">Pick Open Slot</h6>
+                    <p class="small text-muted mb-0">Select your preferred date and an available real-time slot.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="p-4">
+                    <div class="mc-step-number mx-auto">4</div>
+                    <h6 class="fw-bold">Visit &amp; Prescription</h6>
+                    <p class="small text-muted mb-0">Receive confirmation and view your digital prescription online.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="mc-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="mc-section-kicker">Patient Feedback</span>
+            <h2 class="mc-section-title">What Our Patients Say</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="mc-testimonial-card">
+                    <div class="text-warning mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="text-muted small mb-3">"Booking a cardiology appointment took less than two minutes. Having my unique appointment ID and digital prescription in one dashboard is so convenient."</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="mc-avatar-sm">R</div>
+                        <div>
+                            <div class="fw-bold small">Rohan Kulkarni</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Patient &bull; Bengaluru</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mc-testimonial-card">
+                    <div class="text-warning mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="text-muted small mb-3">"I loved seeing only open time slots for my pediatrician. No waiting on busy hospital phone lines and instant confirmation emails."</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="mc-avatar-sm" style="background: var(--mc-teal-light); color: var(--mc-teal);">M</div>
+                        <div>
+                            <div class="fw-bold small">Meera Nair</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Patient &bull; Mysuru</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mc-testimonial-card">
+                    <div class="text-warning mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+                    <p class="text-muted small mb-3">"MediCare makes managing my clinic schedule effortless. Adding multi-medicine prescriptions after each visit keeps patients clearly informed."</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="mc-avatar-sm" style="background: var(--mc-purple-light); color: var(--mc-purple);">D</div>
+                        <div>
+                            <div class="fw-bold small">Dr. Vikram Rao</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Orthopedic Specialist</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--mc-primary), var(--mc-teal));">
+    <div class="container text-center text-white">
+        <h2 class="fw-bold mb-2">Ready to Prioritize Your Health?</h2>
+        <p class="opacity-90 mb-4">Join MediCare today for seamless appointments and organized medical records.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a href="{% url 'signup' %}" class="btn btn-light text-primary fw-bold px-4 py-2 rounded-3">Register Now</a>
+            <a href="{% url 'contact' %}" class="btn btn-outline-light fw-semibold px-4 py-2 rounded-3">Contact Support</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

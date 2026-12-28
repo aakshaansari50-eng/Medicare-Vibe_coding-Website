@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}My Profile – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_patient.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">My Profile</h5>
+            </div>
+            <a href="{% url 'patient_dashboard' %}" class="btn btn-outline-secondary btn-sm rounded-3">Back to Dashboard</a>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="mc-card p-4 text-center">
+                        <div class="mb-3">
+                            {% if user_profile.profile_picture %}
+                                <img src="{{ user_profile.profile_picture.url }}" alt="Profile Photo" class="mc-doctor-avatar" style="width: 115px; height: 115px;">
+                            {% else %}
+                                <div class="mc-doctor-avatar mx-auto" style="width: 115px; height: 115px; font-size: 2.4rem;">
+                                    {{ user.first_name|default:user.username|slice:":1"|upper }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <h5 class="fw-bold mb-1">{{ user.get_full_name|default:user.username }}</h5>
+                        <p class="text-muted small mb-3">{{ user.email }}</p>
+                        <div class="border-top pt-3 text-start small d-grid gap-2">
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Role</span>
+                                <span class="fw-semibold text-primary">Patient</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Mobile</span>
+                                <span class="fw-semibold">{{ user_profile.mobile|default:"-" }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Blood Group</span>
+                                <span class="fw-semibold">{{ patient.blood_group|default:"-" }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Age</span>
+                                <span class="fw-semibold">{% if patient.age %}{{ patient.age }} years{% else %}-{% endif %}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="mc-card p-4">
+                        <h5 class="fw-bold mb-1">Update Personal Information</h5>
+                        <p class="text-muted small mb-4">Keep your contact information and profile picture up to date.</p>
+
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    {{ form.full_name }}
+                                    {% if form.full_name.errors %}<div class="text-danger small">{{ form.full_name.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address</label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Mobile Number</label>
+                                    {{ form.mobile }}
+                                    {% if form.mobile.errors %}<div class="text-danger small">{{ form.mobile.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Emergency Contact</label>
+                                    {{ form.emergency_contact }}
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Date of Birth</label>
+                                    {{ form.date_of_birth }}
+                                    {% if form.date_of_birth.errors %}<div class="text-danger small">{{ form.date_of_birth.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Gender</label>
+                                    {{ form.gender }}
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Blood Group</label>
+                                    {{ form.blood_group }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Address</label>
+                                    {{ form.address }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Update Profile Picture</label>
+                                    {{ form.profile_picture }}
+                                    {% if form.profile_picture.errors %}<div class="text-danger small">{{ form.profile_picture.errors.0 }}</div>{% endif %}
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <button type="submit" class="btn btn-mc-primary px-4">
+                                        <i class="bi bi-check2-circle me-2"></i>Save Profile Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

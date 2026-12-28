@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Appointments – MediCare{% endblock %}
+
+{% block body_content %}
+<div class="mc-dashboard-shell">
+    {% include 'includes/sidebar_doctor.html' %}
+
+    <div class="mc-main-content">
+        <header class="mc-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-light d-lg-none" id="mcSidebarToggle"><i class="bi bi-list fs-5"></i></button>
+                <h5 class="fw-bold mb-0">My Assigned Appointments</h5>
+            </div>
+            <a href="{% url 'manage_availability' %}" class="btn btn-mc-teal btn-sm">Availability Settings</a>
+        </header>
+
+        {% include 'includes/messages.html' %}
+
+        <div class="mc-workspace">
+            <!-- Filter Form -->
+            <div class="mc-card p-3 mb-4">
+                <form method="get" class="row g-2 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label small mb-1">Search Patient / ID</label>
+                        <input type="text" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="Patient name or MC-...">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small mb-1">Status</label>
+                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="">All Statuses</option>
+                            {% for value, label in status_choices %}
+                                <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small mb-1">Date</label>
+                        <input type="date" name="date" value="{{ date_filter }}" class="form-control form-control-sm" onchange="this.form.submit()">
+                    </div>
+                    <div class="col-md-2 d-flex gap-1">
+                        <button type="submit" class="btn btn-mc-teal btn-sm flex-grow-1">Filter</button>
+                        <a href="{% url 'doctor_appointments' %}" class="btn btn-outline-secondary btn-sm rounded-3">Reset</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="mc-table-card">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Date &amp; Time</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appt in appointments %}
+                                <tr>
+                                    <td class="small fw-bold text-primary">{{ appt.appointment_number }}</td>
+                                    <td>
+                                        <div class="fw-semibold">{{ appt.patient }}</div>
+                                        <div class="small text-muted">{{ appt.patient.user.profile.mobile|default:appt.patient.user.email }}</div>
+                                    </td>
+                                    <td class="small">
+                                        <div>{{ appt.appointment_date|date:"d M Y" }}</div>
+                                        <div class="text-muted">{{ appt.appointment_time|time:"h:i A" }}</div>
+                                    </td>
+                                    <td class="small text-muted" style="max-width: 220px;">{{ appt.reason|truncatewords:10 }}</td>
+                                    <td><span class="badge-status status-{{ appt.status }}">{{ appt.status }}</span></td>
+                                    <td class="text-end">
+                                        <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                            {% if appt.status == 'Pending' %}
+                                                <form method="post" action="{% url 'update_appointment_status' appt.id %}">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="status" value="Confirmed">
+                                                    <button type="submit" class="btn btn-sm btn-success rounded-3">Accept</button>
+                                                </form>
+                                                <form method="post" action="{% url 'update_appointment_status' appt.id %}">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="status" value="Rejected">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-3">Reject</button>
+                                                </form>
+                                            {% elif appt.status == 'Confirmed' %}
+                                                <form method="post" action="{% url 'update_appointment_status' appt.id %}">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="status" value="Completed">
+                                                    <button type="submit" class="btn btn-sm btn-success rounded-3">Complete</button>
+                                                </form>
+                                            {% endif %}
+                                            <a href="{% url 'add_prescription' appt.id %}" class="btn btn-sm btn-outline-info rounded-3">Rx</a>
+                                            <a href="{% url 'appointment_detail' appt.id %}" class="btn btn-sm btn-outline-primary rounded-3">View</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-5 text-muted">No appointments match the selected filters.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

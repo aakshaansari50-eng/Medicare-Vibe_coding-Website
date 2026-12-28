@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Find Doctors – MediCare{% endblock %}
+
+{% block content %}
+<section class="mc-page-header">
+    <div class="container">
+        <h1 class="fw-bold mb-2">Our Specialist Doctors</h1>
+        <p class="opacity-90 mb-0">Browse verified doctors by department, specialization, or name and book your visit.</p>
+    </div>
+</section>
+
+<section class="mc-section">
+    <div class="container">
+        <!-- Search & Filter Bar -->
+        <div class="mc-card p-3 p-md-4 mb-4">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label">Search Doctor / Specialization</label>
+                    <input type="text" name="q" value="{{ search_query }}" class="form-control" placeholder="Search by name, specialty, qualification...">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Department</label>
+                    <select name="department" class="form-select" onchange="this.form.submit()">
+                        <option value="">All Departments</option>
+                        {% for dept in departments %}
+                            <option value="{{ dept.id }}" {% if selected_department == dept.id|stringformat:"s" %}selected{% endif %}>{{ dept.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-mc-primary flex-grow-1"><i class="bi bi-search me-1"></i>Filter</button>
+                    <a href="{% url 'doctors' %}" class="btn btn-outline-secondary rounded-3">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="mb-3 text-muted small fw-semibold">
+            Showing {{ doctors|length }} approved doctor{{ doctors|length|pluralize }}
+        </div>
+
+        <div class="row g-4">
+            {% for doctor in doctors %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="mc-card mc-card-hover p-4 h-100 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            {% if doctor.user.profile.profile_picture %}
+                                <img src="{{ doctor.user.profile.profile_picture.url }}" alt="{{ doctor.full_name }}" class="mc-doctor-avatar" style="width: 72px; height: 72px;">
+                            {% else %}
+                                <div class="mc-doctor-avatar" style="width: 72px; height: 72px; font-size: 1.5rem;">
+                                    {{ doctor.user.first_name|default:'D'|slice:':1'|upper }}
+                                </div>
+                            {% endif %}
+                            <div>
+                                <h5 class="fw-bold mb-1">{{ doctor.full_name }}</h5>
+                                <div class="small fw-semibold" style="color: var(--mc-teal);">{{ doctor.specialization }}</div>
+                                <span class="badge rounded-pill mt-1" style="background: var(--mc-primary-light); color: var(--mc-primary);">
+                                    {{ doctor.department.name|default:'General' }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="small text-muted mb-3">
+                            <div class="mb-1"><i class="bi bi-mortarboard me-2 text-primary"></i>{{ doctor.qualification }}</div>
+                            <div class="mb-1"><i class="bi bi-briefcase me-2 text-primary"></i>{{ doctor.experience_years }} years experience</div>
+                            <div><i class="bi bi-cash-coin me-2 text-success"></i>Consultation Fee: <strong class="text-dark">&#8377;{{ doctor.consultation_fee }}</strong></div>
+                        </div>
+
+                        {% if doctor.about %}
+                            <p class="small text-muted mb-3">{{ doctor.about|truncatewords:18 }}</p>
+                        {% endif %}
+
+                        <div class="mt-auto d-flex gap-2">
+                            <a href="{% url 'doctor_detail' doctor.id %}" class="btn btn-mc-outline btn-sm flex-grow-1">View Profile</a>
+                            <a href="{% url 'book_appointment' %}?doctor={{ doctor.id }}" class="btn btn-mc-primary btn-sm flex-grow-1">Book Visit</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="mc-card p-5 text-center">
+                        <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+                        <h5 class="fw-bold">No doctors found</h5>
+                        <p class="text-muted mb-3">Try adjusting your search keywords or department filter.</p>
+                        <a href="{% url 'doctors' %}" class="btn btn-mc-primary">View All Doctors</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
