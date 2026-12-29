@@ -46,15 +46,6 @@ MediCare/
 
 *Note: Update the folder and app names above according to your actual project structure.*
 
-## Screenshots
-
-Add your actual project screenshots inside the `screenshots/` folder.
-
-- **Home Page:** `![Home Page](screenshots/home.png)`
-- **Patient Dashboard:** `![Patient Dashboard](screenshots/patient-dashboard.png)`
-- **Doctor Dashboard:** `![Doctor Dashboard](screenshots/doctor-dashboard.png)`
-- **Admin Dashboard:** `![Admin Dashboard](screenshots/admin-dashboard.png)`
-- **Appointment Booking:** `![Appointment Booking](screenshots/appointment-booking.png)`
 
 ## Installation Guide
 
